@@ -53,7 +53,10 @@ jobs:
       - name: Install JSHint
         run: npm install jshint --global
 
+      - name: Configure JSHint
+        run: echo '{"esversion": 8, "sub": true}' > .jshintrc
+
       - name: Run Linter
         run: |
-          find ./server/database -name "*.js" -exec jshint --esversion=8 {} +
+          find ./server/database -name "*.js" -exec jshint --config .jshintrc {} +
           echo "Linted all the js files successfully"
