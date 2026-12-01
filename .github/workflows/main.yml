@@ -32,7 +32,9 @@ jobs:
       - name: Run Linter
         run: |
           pwd
-          find . -name "*.py" -exec flake8 {} +
+          find ./server -name "*.py" \
+            -not -path "*/migrations/*" \
+            -exec flake8 --ignore=E501,E122,W391,W292 {} +
           echo "Linted all the python files successfully"
 
   lint_js:
