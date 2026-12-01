@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,16 +8,54 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="/static/bootstrap.min.css">
     <link rel="stylesheet" href="/static/style.css">
+
+    <style>
+        .team-card {
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            overflow: hidden;
+            height: 100%;
+            margin: 0;
+            transition: transform 0.2s ease;
+        }
+
+        .team-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .team-card img {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 50%;
+            margin: 25px auto 10px;
+            display: block;
+        }
+
+        .team-card .card-body {
+            padding: 20px;
+        }
+
+        .team-role {
+            color: rgb(97, 64, 128);
+            font-weight: 600;
+        }
+
+        .team-email {
+            overflow-wrap: anywhere;
+        }
+
+        .about-heading {
+            color: rgb(97, 64, 128);
+        }
+    </style>
 </head>
 
 <body>
 
-    <!-- Navigation Bar -->
     <nav class="navbar navbar-expand-lg navbar-light"
          style="background-color: darkturquoise; min-height: 1in;">
-
         <div class="container-fluid">
-
             <h2 style="padding-right: 5%;">Dealerships</h2>
 
             <button class="navbar-toggler" type="button"
@@ -27,121 +64,161 @@
                     aria-controls="navbarText"
                     aria-expanded="false"
                     aria-label="Toggle navigation">
-
                 <span class="navbar-toggler-icon"></span>
             </button>
 
             <div class="collapse navbar-collapse" id="navbarText">
-
                 <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-
                     <li class="nav-item">
-                        <a class="nav-link"
-                           style="font-size: larger;"
-                           href="/">Home</a>
+                        <a class="nav-link" style="font-size: larger;" href="/">Home</a>
                     </li>
-
                     <li class="nav-item">
-                        <a class="nav-link active"
-                           style="font-size: larger;"
-                           href="/about"
-                           aria-current="page">About Us</a>
+                        <a class="nav-link active" style="font-size: larger;"
+                           href="/about" aria-current="page">About Us</a>
                     </li>
-
                     <li class="nav-item">
-                        <a class="nav-link"
-                           style="font-size: larger;"
-                           href="/contact">Contact Us</a>
+                        <a class="nav-link" style="font-size: larger;" href="/contact">
+                            Contact Us
+                        </a>
                     </li>
-
                 </ul>
-
             </div>
         </div>
     </nav>
 
-    <!-- About Us Section -->
-    <div class="container mt-5 mb-5">
+    <main class="container mt-5 mb-5">
 
-        <div class="text-center mb-5">
-
-            <h1>About Us</h1>
+        <section class="text-center mb-5">
+            <h1 class="about-heading">About Us</h1>
 
             <p class="lead mt-3">
-                Welcome to Best Cars Dealerships! We are dedicated to
-                helping customers find quality vehicles that suit their
-                needs and preferences.
+                Welcome to Best Cars Dealerships! We help customers discover
+                quality vehicles and connect with trusted dealerships.
             </p>
 
             <p>
-                Our goal is to make the car-buying experience simple,
-                convenient and enjoyable. We connect customers with
-                dealerships offering a variety of vehicles and
-                excellent customer service.
+                Our mission is to make the car-buying experience simple,
+                convenient and enjoyable through accessible dealership
+                information, vehicle listings and customer reviews.
             </p>
+        </section>
 
-        </div>
-
-        <!-- Our Values -->
-        <div class="row text-center">
-
-            <div class="col-md-4 mb-4">
-
+        <section class="row text-center mb-5">
+            <div class="col-md-4 mb-3">
                 <div class="card h-100">
-
                     <div class="card-body">
-
-                        <h4 class="card-title">Our Mission</h4>
-
-                        <p class="card-text">
-                            To help customers discover reliable
-                            dealerships and find vehicles that meet
-                            their individual needs.
+                        <h4>Our Mission</h4>
+                        <p>
+                            To help customers find reliable dealerships
+                            and vehicles that suit their needs.
                         </p>
-
                     </div>
                 </div>
             </div>
 
-            <div class="col-md-4 mb-4">
-
+            <div class="col-md-4 mb-3">
                 <div class="card h-100">
-
                     <div class="card-body">
-
-                        <h4 class="card-title">Our Commitment</h4>
-
-                        <p class="card-text">
-                            We are committed to providing a convenient
-                            platform where customers can explore
-                            dealerships and share their experiences.
+                        <h4>Our Commitment</h4>
+                        <p>
+                            To provide useful information and a convenient
+                            platform for exploring dealerships.
                         </p>
-
                     </div>
                 </div>
             </div>
 
-            <div class="col-md-4 mb-4">
-
+            <div class="col-md-4 mb-3">
                 <div class="card h-100">
-
                     <div class="card-body">
-
-                        <h4 class="card-title">Our Promise</h4>
-
-                        <p class="card-text">
-                            We strive to make finding the right vehicle
-                            easier through accessible information,
-                            customer reviews and dealership listings.
+                        <h4>Our Promise</h4>
+                        <p>
+                            To make finding the right vehicle easier through
+                            transparency, customer feedback and service.
                         </p>
-
                     </div>
                 </div>
             </div>
+        </section>
 
-        </div>
+        <section class="mt-5">
+            <div class="text-center mb-4">
+                <h2 class="about-heading">Meet Our Team</h2>
+                <p class="lead">
+                    Meet the people dedicated to making your car-buying
+                    experience a great one.
+                </p>
+            </div>
 
-    </div>
+            <div class="row">
+
+                <div class="col-md-4 mb-4">
+                    <div class="card team-card text-center">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg"
+                             alt="Portrait of Aisha Bello">
+                        <div class="card-body">
+                            <h4 class="card-title">Aisha Bello</h4>
+                            <p class="team-role">General Manager</p>
+                            <p>
+                                Aisha oversees dealership operations and
+                                ensures the team delivers excellent service
+                                and a smooth customer experience.
+                            </p>
+                            <p class="team-email">
+                                <a href="mailto:aisha.bello@example.com">
+                                    aisha.bello@example.com
+                                </a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4 mb-4">
+                    <div class="card team-card text-center">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg"
+                             alt="Portrait of Daniel Okafor">
+                        <div class="card-body">
+                            <h4 class="card-title">Daniel Okafor</h4>
+                            <p class="team-role">Sales Manager</p>
+                            <p>
+                                Daniel helps customers explore available
+                                vehicles, compare options and find cars
+                                that match their preferences.
+                            </p>
+                            <p class="team-email">
+                                <a href="mailto:daniel.okafor@example.com">
+                                    daniel.okafor@example.com
+                                </a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4 mb-4">
+                    <div class="card team-card text-center">
+                        <img src="https://randomuser.me/api/portraits/women/68.jpg"
+                             alt="Portrait of Grace Williams">
+                        <div class="card-body">
+                            <h4 class="card-title">Grace Williams</h4>
+                            <p class="team-role">Customer Relations Specialist</p>
+                            <p>
+                                Grace supports customers, responds to
+                                enquiries and helps ensure their feedback
+                                and concerns are addressed.
+                            </p>
+                            <p class="team-email">
+                                <a href="mailto:grace.williams@example.com">
+                                    grace.williams@example.com
+                                </a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
 
